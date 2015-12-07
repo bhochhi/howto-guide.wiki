@@ -1,0 +1,1 @@
+[Ionic] Uses Angularjs and UI-Router framework. Understanding ui-router architecture would be very crucial to the ability to make them work on ionic.
