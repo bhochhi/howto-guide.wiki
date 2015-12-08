@@ -1,1 +1,5 @@
-[Ionic] Uses Angularjs and UI-Router framework. Understanding ui-router architecture would be very crucial to the ability to make them work on ionic.
+[**ionNavView**](http://ionicframework.com/docs/api/directive/ionNavView/) is an ionic directive which is equivalent to uiView from ui-router but extends to add animation and history navigation. [Here](http://codepen.io/ionic/pen/odqCz) is the example from this doc that demonastrates the usages. The history navigation and links on the page page perfectly works with various states. However, I couldn't get it work easily when I have multi level of nested states. For instance, on the same example, if I make facts2 state child of facts, all forward navigation works as expected but 
+
+[Ionic](http://ionicframework.com/) uses [angular-ui-router](https://github.com/angular-ui/ui-router) framework to manage its states and routing. Ionic provides a directive However, recently I tried to use ion-nav-view with just as my understanding of multi-level nested states as illustrated [here]()
+
+ Understanding ui-router architecture would be very crucial to the ability to make them work on ionic.
