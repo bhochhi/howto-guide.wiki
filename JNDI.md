@@ -14,10 +14,12 @@ The difference is the naming convention each of those naming services has undert
 
 With such differences, it would be nightmare for the application developers if they have to spend writing code to bring various naming servers every time they work on the application. This is where JNDI comes into play. 
 
-__JNDI__ provides the uniform standard to access any naming or directory services into your application. Remember JNDI is just interface, not implementation.
+__JNDI__ provides the uniform standard to access any naming or directory services into your application. Remember JNDI is just interface, not implementation. Check out the architectural diagram below.
+![JNDI Architecture](https://github.com/bhochhi/howto-guide/blob/master/jndiarch.gif)
 
+JNDI architecture consists of API and Service Provider Interface(SPI). Java application use the JNDI API to access a variety of naming and directory services. The SPI enables a variety of naming and directory services to be plugged in transparently, thereby allowing the Java application using JNDI API to access their services. 
 
-
+JNDI is included in Java SE. To use JNDI, you must have the JNDI classes and one or more service providers. Some service providers like LDAP, RMI and DNS are included with the JDK, other you can find from other vendors.
  
 # What is JNDI?
 # Why is it needed?
