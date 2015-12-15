@@ -23,5 +23,7 @@ JNDI architecture consists of API and Service Provider Interface(SPI). Java appl
 
 JNDI is included in Java SE. To use JNDI, you must have the JNDI classes and one or more service providers. Some service providers like LDAP, RMI and DNS are included with the JDK, other you can find from other vendors.
 
-# Why is it needed?
-# How it works?
+# How it works? 
+
+Let explain with simple example.
+* 
