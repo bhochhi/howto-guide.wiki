@@ -1,6 +1,6 @@
 # What is JNDI and why we needed it?
 
-When you build an application, chances are you have to depend on some other resources built by somebody else. There is a director or naming service that maps or bind name to such resources. Such resources could be an object or simply just location to object. Such services are important because it provides way to expose the those resources to be used and reused. For instance:
+When you build an application, chances are you have to depend on some other resources built by somebody else. There is a directory or naming service that maps or bind name to such resources so that you can use simply know the name and get the resource into your application. Such resources could be an object or simply just location to object. Such services are important because it provides way to expose the those resources to be used and reused. For instance:
 
  * __DNS__ maps people-friendly names (such as www.google.com) into computer-friendly IP addresses in dotted-quad notation (227.69.175.36)
  * __LDAP__ provide access to hierarchical structural information about users, networks or systems over IP network through url and other attributes names.
@@ -25,5 +25,27 @@ JNDI is included in Java SE. To use JNDI, you must have the JNDI classes and one
 
 # How it works? 
 
-Let explain with simple example.
-* 
+Let explain with simple example. [jndi-example](https://github.com/bhochhi/howto-guide) is the sample app that demonstrate how to integration the naming/directory services into your application. In the example I have connected filesystem as well as LDAP. Following are important notes to remember.
+ * You need to build a [Context]() first. A Context in JNDI plays the central role. A context represents a set of bindings within a naming service. Context object provides methods for binding names to objects and unbinding names from objects, for renaming objects or for listing the bindings. JNDI providing all naming operations relative to context. 
+* To build the context you need to build the environment information specific to JNDI provider to use. Such environments variables can be stored in Properties or Hashtable or serve from properties file or xml, your choice. Following is the snippet.
+
+```java
+// connecting filesystem using Properties class
+			Properties props = new Properties();
+			props.put(Context.INITIAL_CONTEXT_FACTORY, "com.sun.jndi.fscontext.RefFSContextFactory");
+			props.put(Context.PROVIDER_URL, "file:///");
+```
+
+```java
+//connecting LDAP using HashTable class
+Hashtable<String, String> env = new Hashtable<String, String>();
+			env.put(Context.INITIAL_CONTEXT_FACTORY, "com.sun.jndi.ldap.LdapCtxFactory");
+			env.put(Context.PROVIDER_URL, "ldap://ldap.host.com:port");
+			env.put(Context.SECURITY_AUTHENTICATION,"simple");
+			env.put(Context.SECURITY_PRINCIPAL,"username"); // specify the username
+			env.put(Context.SECURITY_CREDENTIALS,"password"); // specify the password
+
+```
+
+
+    
