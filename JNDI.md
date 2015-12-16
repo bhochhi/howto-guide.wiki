@@ -26,8 +26,8 @@ JNDI is included in Java SE. To use JNDI, you must have the JNDI classes and one
 # How it works? 
 
 Let explain with simple example. [jndi-example](https://github.com/bhochhi/howto-guide) is the sample app that demonstrate how to integration the naming/directory services into your application. In the example I have connected filesystem as well as LDAP. Following are important notes to remember.
- * You need to build a [Context]() first. A Context in JNDI plays the central role. A context represents a set of bindings within a naming service. Context object provides methods for binding names to objects and unbinding names from objects, for renaming objects or for listing the bindings. JNDI providing all naming operations relative to context. 
-* To build the context you need to build the environment information specific to JNDI provider to use. Such environments variables can be stored in Properties or Hashtable or serve from properties file or xml, your choice. Following is the snippet.
+* You need to prepare the properties, the environment information need to connect naming service. Such information are specific to JNDI provider. You can serve these environment information using Properties or HashTable. Checkout following snippet for connect filesystem and LDAP naming system.
+
 
 ```java
   // connecting filesystem using Properties class
@@ -45,6 +45,36 @@ Let explain with simple example. [jndi-example](https://github.com/bhochhi/howto
   env.put(Context.SECURITY_PRINCIPAL,"username"); // specify the username
   env.put(Context.SECURITY_CREDENTIALS,"password"); // specify the password
 ```
+* You need to build a context. A Context in JNDI plays the central role. A context represents a set of bindings within a naming service. Context object provides methods for binding names to objects and unbinding names from objects, for renaming objects or for listing the bindings. Following snippet shows how to create initial context from each JNDI provider 
 
+```java
+Context initialContext = new InitialContext(props);
+```
 
-    
+```java
+LdapContext initialContext = new InitialLdapContext(env,null);		
+```
+
+* Finally, once you have Context, you can do all sorts of operations, like search, authenticate, enumerate, add binding or remove one etc. Following snippet shows listing all binding in filesystems and listing all users in ldap directory.
+
+```java
+ //print all properties 
+ NamingEnumeration namingEnum = initialContext.list("");
+ while (namingEnum.hasMore()) {
+ System.out.println(namingEnum.next());
+```
+
+```java
+ SearchControls searchControl = new SearchControls();
+ searchControl.setSearchScope(SearchControls.SUBTREE_SCOPE);
+ searchControl.setTimeLimit(30000);
+ NamingEnumeration<?> namingEnum = initialContext.search(
+                                    "ou=MyBusiness,dc=telogical,dc=com",
+				    "(objectclass=user)", 
+                                     searchControl);
+ while (namingEnum.hasMore()) {
+   SearchResult result = (SearchResult) namingEnum.next();
+   Attributes attrs = result.getAttributes();
+   System.out.println(attrs.get("cn"));
+ }
+```
