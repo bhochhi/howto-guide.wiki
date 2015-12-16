@@ -75,3 +75,5 @@ LdapContext initialContext = new InitialLdapContext(env,null);
    System.out.println(attrs.get("cn"));
  }
 ```
+
+* That's all about JNDI. Check out the [example]() for code reference. 
