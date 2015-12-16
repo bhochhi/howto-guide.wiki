@@ -25,7 +25,7 @@ JNDI is included in Java SE. To use JNDI, you must have the JNDI classes and one
 
 # How it works? 
 
-Let explain with simple example. [jndi-example](https://github.com/bhochhi/howto-guide) is the sample app that demonstrate how to integration the naming/directory services into your application. In the example I have connected filesystem as well as LDAP. Following are important notes to remember.
+Let explain with simple example. [jndi-example](https://github.com/bhochhi/howto-guide/tree/master/examples/jndi-example) is the sample app that demonstrate how to integration the naming/directory services into your application. In the example I have connected filesystem as well as LDAP. Following are important notes to remember.
 * You need to prepare the properties, the environment information need to connect naming service. Such information are specific to JNDI provider. You can serve these environment information using Properties or HashTable. Checkout following snippet for connect filesystem and LDAP naming system.
 
 
