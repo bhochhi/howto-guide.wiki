@@ -30,21 +30,20 @@ Let explain with simple example. [jndi-example](https://github.com/bhochhi/howto
 * To build the context you need to build the environment information specific to JNDI provider to use. Such environments variables can be stored in Properties or Hashtable or serve from properties file or xml, your choice. Following is the snippet.
 
 ```java
-// connecting filesystem using Properties class
-			Properties props = new Properties();
-			props.put(Context.INITIAL_CONTEXT_FACTORY, "com.sun.jndi.fscontext.RefFSContextFactory");
-			props.put(Context.PROVIDER_URL, "file:///");
+  // connecting filesystem using Properties class
+  Properties props = new Properties();
+  props.put(Context.INITIAL_CONTEXT_FACTORY, "com.sun.jndi.fscontext.RefFSContextFactory");
+  props.put(Context.PROVIDER_URL, "file:///");
 ```
 
 ```java
-//connecting LDAP using HashTable class
-Hashtable<String, String> env = new Hashtable<String, String>();
-			env.put(Context.INITIAL_CONTEXT_FACTORY, "com.sun.jndi.ldap.LdapCtxFactory");
-			env.put(Context.PROVIDER_URL, "ldap://ldap.host.com:port");
-			env.put(Context.SECURITY_AUTHENTICATION,"simple");
-			env.put(Context.SECURITY_PRINCIPAL,"username"); // specify the username
-			env.put(Context.SECURITY_CREDENTIALS,"password"); // specify the password
-
+  //connecting LDAP using HashTable class
+  Hashtable<String, String> env = new Hashtable<String, String>();
+  env.put(Context.INITIAL_CONTEXT_FACTORY, "com.sun.jndi.ldap.LdapCtxFactory");
+  env.put(Context.PROVIDER_URL, "ldap://ldap.host.com:port");
+  env.put(Context.SECURITY_AUTHENTICATION,"simple");
+  env.put(Context.SECURITY_PRINCIPAL,"username"); // specify the username
+  env.put(Context.SECURITY_CREDENTIALS,"password"); // specify the password
 ```
 
 
