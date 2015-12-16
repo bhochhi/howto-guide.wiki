@@ -68,10 +68,7 @@ LdapContext initialContext = new InitialLdapContext(env,null);
  SearchControls searchControl = new SearchControls();
  searchControl.setSearchScope(SearchControls.SUBTREE_SCOPE);
  searchControl.setTimeLimit(30000);
- NamingEnumeration<?> namingEnum = initialContext.search(
-                                    "ou=MyBusiness,dc=telogical,dc=com",
-				    "(objectclass=user)", 
-                                     searchControl);
+ NamingEnumeration<?> namingEnum = initialContext.search(                                 "ou=MyBusiness,dc=telogical,dc=com","(objectclass=user)",searchControl);
  while (namingEnum.hasMore()) {
    SearchResult result = (SearchResult) namingEnum.next();
    Attributes attrs = result.getAttributes();
