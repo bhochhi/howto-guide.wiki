@@ -24,7 +24,9 @@ Now you can have maven project working in your machine. Any maven project will h
  </dependency>
 ```
 
-now, as soon as you trying to compile the project, saying using `mvn compile`, maven will try to find this library from default central repository __http://repo1.maven.org/maven2__. Now how maven knows that? Every pom.xml in the project extends the super pom.xml resided at Maven folder inside `lib/maven-model-builder-3.0.3.jar:org/apache/maven/model/`. This super pom has reference to the central repository. Once the library is found in the central repository, it will be downloaded into your local repository and your project reference to this local repository. Also understand if your local repository already has this library, it will not check in central repository. Know that library has to exactly match as defined in pom file, its groupId, artifactID and Version. This is how every single libraries are recognized in repository.
+Now, as soon as you trying to compile the project, saying using `mvn compile`, maven will try to find this library from default central repository __http://repo1.maven.org/maven2__. Now how maven knows that? Every pom.xml in the project extends the super pom.xml resided at Maven folder inside `lib/maven-model-builder-3.0.3.jar:org/apache/maven/model/`. This super pom has reference to the central repository. Once the library is found in the central repository, it will be downloaded into your local repository and your project reference to this local repository. Also understand if your local repository already has this library, it will not check in central repository. Know that library has to exactly match as defined in pom file, its groupId, artifactID and Version. This is how every single libraries are recognized in repository.
+
+Now, how your project knows where is the local repository?
  
  
 
