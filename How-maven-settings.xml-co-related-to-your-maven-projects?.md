@@ -10,6 +10,12 @@ When you have maven project and maven build system in your machine, it is import
 
 This all started when I got confused about how the whole system is working when your settings.xml has repository with update policy defined as "always" and how it effects the application using such dependencies. So, I wanted to get deep into this.
 
+
+Basics
+_
+After you install the maven 3, you need to make sure you have two environment variable defined: M2_HOME(pointing to maven installation directory) and JAVA_HOME(pointing to JDK installation directory). 
+
+
  
 
 
