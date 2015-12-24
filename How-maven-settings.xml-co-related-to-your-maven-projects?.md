@@ -12,10 +12,20 @@ This all started when I got confused about how the whole system is working when 
 
 
 Basics
-_
-After you install the maven 3, you need to make sure you have two environment variable defined: M2_HOME(pointing to maven installation directory) and JAVA_HOME(pointing to JDK installation directory). 
+-
+After you install the maven 3, you need to make sure you have two environment variable defined: M2_HOME(pointing to maven installation directory) and JAVA_HOME(pointing to JDK installation directory). Also add Maven bin folder($M2_HOME/bin) in your PATH. 
 
+Now you can have maven project working in your machine. Any maven project will have `pom.xml` in its root directory. This is the [file](https://maven.apache.org/guides/introduction/introduction-to-the-pom.html) that contains information about the project and configuration details used by Maven to build the project. For instance, if your project depends on library say, junit, just add the following within the dependencies tag. 
+```xml
+ <dependency>
+  <groupId>junit</groupId>
+  <artifactId>junit</artifactId>
+  <version>4.12</version>
+ </dependency>
+```
 
+now, as soon as you trying to compile the project, saying using `mvn compile`, maven will try to find this library from default central repository __http://repo1.maven.org/maven2__. Now how maven knows that? Every pom.xml in the project extends the super pom.xml resided at Maven folder inside `lib/maven-model-builder-3.0.3.jar:org/apache/maven/model/`. This super pom has reference to the central repository. Once the library is found in the central repository, it will be downloaded into your local repository and your project reference to this local repository. Also understand if your local repository already has this library, it will not check in central repository. Know that library has to exactly match as defined in pom file, its groupId, artifactID and Version. This is how every single libraries are recognized in repository.
+ 
  
 
 
