@@ -29,7 +29,8 @@ Now, as soon as you trying to compile the project, saying using `mvn compile`, m
 
 Now, __how your project knows where is the local repository?__ In your maven installation folder there is a [settings.xml](https://maven.apache.org/settings.html) file inside conf folder. This is a global file where all applications find where the location of local repository is(if the local repository is not defined, default location it assumes is users-home-directory/.m2), where  alternative remote repositories are, what authentication information are if any needed to access remote repositories, etc. This is not the file you should carry with your application, however, if your application needs specifics settings like, authentication information and repositories and you don't want to pollute this global settings.xml, you can create one and reference to its location when running your application. In fact, maven expect such custom settings.xml file at __users-home-directory/.m2__ folder by default and relationship with global settings.xml is similar to pom with super pom. 
  
- 
+
+Please checkout [Apache maven docs](https://maven.apache.org/settings.html) and also know about all elements you can use on [settings.xml](https://maven.apache.org/ref/3.3.9/maven-settings/settings.html)
 
 
 
