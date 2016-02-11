@@ -23,6 +23,6 @@ public static class DeadlockDemo
   }
 }
 ```
-The code has no issue on console application however, if you call Test method in a GUI or ASP.NET context, it will suffer from deadlock. This is because of the way await handles contexts. By default, when an incomplete Task is awaited, the current "context" is captured and used to resume the method when the Task completes. This "context" is the current SynchronizationContext unless it's null, in which case it's the current TaskScheduler. GUI and ASP.NET applicatin have a SynchronizationContext that permits only one chunk of code to run at a time. When the await completes, it attampts to execute the remainder of the async method.
+The code has no issue on console application however, if you call Test method in a GUI or ASP.NET context, it will suffer from deadlock. This is because of the way await handles contexts. By default, when an incomplete Task is awaited, the current "context" is captured and used to resume the method when the Task completes. This "context" is the current SynchronizationContext unless it's null, in which case it's the current TaskScheduler. GUI and ASP.NET applicatin have a SynchronizationContext that permits only one chunk of code to run at a time. When the await completes, it attampts to execute the remainder of the async method within the captured context. But that context already has a thread in it, which is synchronously waiting for the async method to complete.
 
 
