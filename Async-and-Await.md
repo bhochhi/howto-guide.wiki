@@ -53,11 +53,11 @@ Alright, after knowing these basics, working on your first async/await codebase,
 
 The root case for first senario is either you don't have __await__ in your async method. Without __await__, async method execute the method as the normal method execution. Or somewhere down the pipe, you are making a blocking call. or you have explicitly called task to run synchronously.
 
-The second scenario is a deadlock situation, which you may not like. This usually happens with UI or ASP.NET context when, Main calling method is waiting for called async method, which in turn waiting for the main context to excute the remaining of its method. Please check my [example]() repo showing such scenario.
+The second scenario is a deadlock situation, which you may not like. This usually happens with UI or ASP.NET context when, Main calling method is waiting for called async method, which in turn waiting for the main context to excute the remaining of its method. Please check my [example](https://github.com/bhochhi/howto-guide/blob/master/examples/async-await/ProductApps/Controllers/DeadLockController.cs) repo showing such scenario.
 
 So, to prevent the deadlock:
- 1. Make all the way Async(see my [repo]()).
- 2. use configurAwait(false) where possible(see my [repo]() demonastrated with ASP.NET)
+ 1. Make all the way Async(see my [repo](https://github.com/bhochhi/howto-guide/blob/master/examples/async-await/ProductApps/Controllers/DeadLockResolveByAsyncAllController.cs)).
+ 2. use configurAwait(false) where possible(see my [repo](https://github.com/bhochhi/howto-guide/blob/master/examples/async-await/ProductApps/Controllers/DeadLockResolvedByConfigureAwaitController.cs) demonastrated with ASP.NET)
  
 This bring us to some best practices using async and await as mentioned by [Stephen Cleary](https://msdn.microsoft.com/en-us/magazine/jj991977.aspx).
 
