@@ -1,4 +1,4 @@
-The begining of an async method is executed just like any other method. That is, it runs synchronously until it hits an "await" or throws an exception. Await is where things can get asynchronous. Await is like unary operator, it takes a single argument, an awaitable. Examines that awaitable to see if it has already completed; then the method just continues running, synhchronously just like regular method. But if awaitables are not completed yet, it waits for awaitable to complete or throw exception continue remaining of program flow. 
+The beginning of an async method is executed just like any other method. That is, it runs synchronously until it hits an "await" or throws an exception. Await is where things can get asynchronous. Await is like unary operator, it takes a single argument, an awaitable. Examines that awaitable to see if it has already completed; then the method just continues running, synchronously just like regular method. But if awaitables are not completed yet, it waits for awaitable to complete or throw exception continue remaining of program flow. 
 
 When method returns awaitables: Task\<T> or Task or void(don't recommend this, explained below), its saying you can await the result of such methods. Its not because method has async but it returns Task, which means you can await for the result of non-async method that returns Task. But you can't use await within such method. 
 
@@ -20,7 +20,7 @@ public Task Method2{
 ```
 
 So, what is the benefit of using non-async method that returns a Task?
-Well, in my opinion, its just good idea to not use aync method when you don't have to. __async__ is needed only when you need to __await__. If your method is just an intermidiatory which is just calling another async method, then just return the Task. 
+Well, in my opinion, its just good idea to not use aync method when you don't have to. __async__ is needed only when you need to __await__. If your method is just an intermediary which is just calling another async method, then just return the Task. 
 ```c#
 public Task<int> NonAsyncMethod(){
 var someService = new SomeService();
@@ -53,16 +53,16 @@ Alright, after knowing these basics, working on your first async/await codebase,
 
 The root case for first senario is either you don't have __await__ in your async method. Without __await__, async method execute the method as the normal method execution. Or somewhere down the pipe, you are making a blocking call. or you have explicitly called task to run synchronously.
 
-The second senario is a deadlock situation, which you may not like. This usually happens with UI or ASP.NET context when, Main calling method is waiting for called async method, which in turn waiting for the main context to excute the remaining of its method. Please check my [example]() repo showing such senario.
+The second scenario is a deadlock situation, which you may not like. This usually happens with UI or ASP.NET context when, Main calling method is waiting for called async method, which in turn waiting for the main context to excute the remaining of its method. Please check my [example]() repo showing such scenario.
 
-So, to prevent the deallock:
+So, to prevent the deadlock:
  1. Make all the way Async(see my [repo]()).
  2. use configurAwait(false) where possible(see my [repo]() demonastrated with ASP.NET)
  
 This bring us to some best practices using async and await as mentioned by [Stephen Cleary](https://msdn.microsoft.com/en-us/magazine/jj991977.aspx).
 
 1. Avoid Async void
-  Especially because of the way the exceptions are handled when using Async void. When expeception is thrown, it will be raise directly on the SynchronizationContext that was active when the async void method started. In the other hand, with async method with return type Task and Task\<T>, exceptions are captured and stored on the Return Task itself, resulting easier and simplier handling. Void returning async methods have a specific purpose: to make asynchronous event handlers possible.
+  Especially because of the way the exceptions are handled when using Async void. When exception is thrown, it will be raise directly on the SynchronizationContext that was active when the async void method started. In the other hand, with async method with return type Task and Task\<T>, exceptions are captured and stored on the Return Task itself, resulting easier and simpler handling. Void returning async methods have a specific purpose: to make asynchronous event handlers possible.
 
 2. Async all the way
  Means you shouldn't mix synchronous and asynchronous code.  Check out following ASP.NET code, async starts from controller  and continues with async calls if needed. The promise is you don't have to use __wait__ that blocks the calling method.
@@ -77,10 +77,10 @@ This bring us to some best practices using async and await as mentioned by [Step
 
    }
   ```
- However, things might not be as simple as said, making all asynchronous. There are always some limitation, may be the framework you are using doesn't support async or may be you have a gaint codebase and you just want to make certain section to be asynchronous. But you need to be careful and know the consequences. This is where you might end up with deadlock. Checkout out my [repo] that demonastrates the deadlock code.
+ However, things might not be as simple as said, making all asynchronous. There are always some limitation, may be the framework you are using doesn't support async or may be you have a giant codebase and you just want to make certain section to be asynchronous. But you need to be careful and know the consequences. This is where you might end up with deadlock. Checkout out my [repo] that demonstrates the deadlock code.
 
 3. Use configureAwait(false):
- When using configureAwait(false), you are running remaining of the method into seperate thread instead of original calling Thread. This is very important to use when possible as this could also increase efficiency as well as stop from deadlock. However you need to be careful as you can't always use configure(false), like if the calling thread is UI-Thread. 
+ When using configureAwait(false), you are running remaining of the method into separate thread instead of original calling Thread. This is very important to use when possible as this could also increase efficiency as well as stop from deadlock. However you need to be careful as you can't always use configure(false), like if the calling thread is UI-Thread. 
 
 That's all about async and await. The concept is very close to promise pattern in javascript. Its very simple compare to concurrent programming using threads. I really liked this feature of c#. 
 
