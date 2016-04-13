@@ -2,7 +2,7 @@
 
 ##### Search packages
 ```apt-cache policy <package-name>```
-
+More useful commands using [apt-get](http://www.tecmint.com/useful-basic-commands-of-apt-get-and-apt-cache-for-package-management/)
 
 ##### Installing package
 
