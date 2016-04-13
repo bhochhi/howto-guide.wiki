@@ -1,3 +1,6 @@
+[Learncodethehardway](http://cli.learncodethehardway.org/book/)
+====
+
 xclip for copying into clipboard
 ===
 To install: sudo apt-get install xclip
