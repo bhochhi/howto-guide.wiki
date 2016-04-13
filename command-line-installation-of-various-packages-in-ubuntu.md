@@ -6,11 +6,12 @@ More useful commands using [apt-get](http://www.tecmint.com/useful-basic-command
 
 ##### Installing package
 
-__Using apt-get__
-
-
-__Using .tar.xz file__
-
+  __Using apt-get__
+    ```sudo apt-get install package-name```
+  
+  __Using .tar.xz file__
+   1. download .tar.xz file.
+   2. 
 
 __Using .deb file__
 
@@ -23,5 +24,5 @@ __Using .deb file__
 
 ```sudo apt-get install packagename=2.3.5```
 
-
+##### [Installing nodejs](https://nodejs.org/en/download/package-manager/#debian-and-ubuntu-based-linux-distributions).
 
