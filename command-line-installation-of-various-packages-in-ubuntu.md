@@ -7,9 +7,11 @@ More useful commands using [apt-get](http://www.tecmint.com/useful-basic-command
 ##### Installing package
 
   __Using apt-get__
+
     ```sudo apt-get install package-name```
   
   __Using .tar.xz file__
+
    1. download .tar.xz file.
    2. 
 
