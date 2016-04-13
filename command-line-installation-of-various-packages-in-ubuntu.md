@@ -8,7 +8,7 @@ More useful commands using [apt-get](http://www.tecmint.com/useful-basic-command
 
   __Using apt-get__
 
-    ```sudo apt-get install package-name```
+   ```sudo apt-get install package-name```
   
   __Using .tar.xz file__
 
