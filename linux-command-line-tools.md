@@ -6,3 +6,5 @@ To install: sudo apt-get install xclip
 
 
 
+[using apt-get](http://www.tecmint.com/useful-basic-commands-of-apt-get-and-apt-cache-for-package-management/)
+===
