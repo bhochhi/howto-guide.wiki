@@ -20,7 +20,7 @@ __Using .deb file__
 
 ##### Install package with specific version
 
-
+```sudo apt-get install packagename=2.3.5```
 
 
 
