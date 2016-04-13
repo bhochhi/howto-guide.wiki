@@ -30,4 +30,4 @@ __Using .deb file__
 
 ##### [Installing java]()
 
-#####[Where are package installed]()
+#####[Where are package installed](http://www.howtogeek.com/howto/ubuntu/see-where-a-package-is-installed-on-ubuntu/)
