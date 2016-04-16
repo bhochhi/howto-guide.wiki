@@ -1,0 +1,1 @@
+![Directory Map](https://github.com/bhochhi/howto-guide/blob/master/linux_directory_map_hd.png)
