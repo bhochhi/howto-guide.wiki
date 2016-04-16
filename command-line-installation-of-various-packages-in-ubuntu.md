@@ -26,6 +26,15 @@ __Using .deb file__
 
 ```sudo apt-get install packagename=2.3.5```
 
+
+##### Installing Eclipse
+1. Download eclipse(*.tar.gz) from its [website](http://www.eclipse.org/downloads/)
+2. Make sure you have java installed]()
+3. Extract eclipse*.tar.gz into /opt
+   ```cd /opt && tar -zxvfw ~/Downloads/eclipse*.tar.gz```
+4. Create launcher shortcut for eclipse
+   ```
+     
 ##### [Installing nodejs](https://nodejs.org/en/download/package-manager/#debian-and-ubuntu-based-linux-distributions).
 
 ##### [Installing java]()
