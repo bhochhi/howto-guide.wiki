@@ -33,7 +33,7 @@ __Using .deb file__
 3. Extract eclipse*.tar.gz into /opt
    ```cd /opt && tar -zxvfw ~/Downloads/eclipse*.tar.gz```
 4. Create launcher shortcut for eclipse, create eclipse.desktop file in /usr/share/applications or ~/.local/share/applications and add following contents.
-   ```
+```
 [Desktop Entry]
 Name=Eclipse 4
 Type=Application
