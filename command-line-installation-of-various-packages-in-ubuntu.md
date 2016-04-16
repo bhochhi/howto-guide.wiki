@@ -32,8 +32,24 @@ __Using .deb file__
 2. Make sure you have java installed]()
 3. Extract eclipse*.tar.gz into /opt
    ```cd /opt && tar -zxvfw ~/Downloads/eclipse*.tar.gz```
-4. Create launcher shortcut for eclipse
+4. Create launcher shortcut for eclipse, create eclipse.desktop file in /usr/share/applications or ~/.local/share/applications and add following contents.
    ```
+[Desktop Entry]
+Name=Eclipse 4
+Type=Application
+Exec=/opt/eclipse/eclipse
+Terminal=false
+Icon=/opt/eclipse/icon.xpm
+Comment=Integrated Development Environment
+NoDisplay=false
+Categories=Development;IDE;
+Name[en]=Eclipse
+```   
+5. create symbolic link to open an eclipse from command line
+```
+ sudo ln -s /opt/eclipse/eclipse /usr/bin
+```
+
      
 ##### [Installing nodejs](https://nodejs.org/en/download/package-manager/#debian-and-ubuntu-based-linux-distributions).
 
