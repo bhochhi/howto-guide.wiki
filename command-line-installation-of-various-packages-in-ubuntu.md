@@ -31,7 +31,7 @@ __Using .deb file__
 1. Download eclipse(*.tar.gz) from its [website](http://www.eclipse.org/downloads/)
 2. Make sure you have java installed]()
 3. Extract eclipse*.tar.gz into /opt
-   ```cd /opt && tar -zxvfw ~/Downloads/eclipse*.tar.gz```
+```cd /opt && tar -zxvfw ~/Downloads/eclipse*.tar.gz```
 4. Create launcher shortcut for eclipse, create eclipse.desktop file in /usr/share/applications or ~/.local/share/applications and add following contents.
 ```
 [Desktop Entry]
@@ -49,7 +49,10 @@ Name[en]=Eclipse
 ```
  sudo ln -s /opt/eclipse/eclipse /usr/bin
 ```
-
+or use update-alternatives
+```
+sudo update-alternatives --install /usr/bin/eclipse eclipse /opt/eclipse/eclipse
+```
      
 ##### [Installing nodejs](https://nodejs.org/en/download/package-manager/#debian-and-ubuntu-based-linux-distributions).
 
