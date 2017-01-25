@@ -13,5 +13,13 @@ Actions: Execution of business logic in response to state transition.
 
 #### Workflow representing as a series of state and transition.
 
-Heard of state machine 
+
+
+#### State Pattern
+
+
+#### Message/Event-driven Architecture
+
+
+
  
