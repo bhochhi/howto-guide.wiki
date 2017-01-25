@@ -1,16 +1,17 @@
 # Workflow
-Business process and Workflow A collection of activities cross cutting various departments for specific business goal make business process. Automation of such business process makes up workflow. 
+A collection of activities cross cutting various departments for specific business goal make business process. Automation of such business process makes up workflow. Such workflow can be constructed as sequence of commands(**Sequential Model**) using conditional operators where various activities are perform top to down one after another. Another way to look at workflow is as state machine.
 
-The main goal of this article to model any kind of workflow as finite state machine as compare to sequential model
+State Machine is  
 
+### When modeling as FSM, it will have a lifecycle which comprise of: 
 
-#### A workflow can be represented by Finite State Machine:
+State: A workflow will be exactly at one state at any given time.  
+State Transition: Change of state in workflow can be observed.   
+Events: Events cause state transition.   
+Actions: Execution of business logic in response to state transition. 
 
-State: A workflow exactly one state at any given time.  
-State Transition: Change of state in workflow can be observed  
-Events: Events cause state transition  
-Actions: execution of business logic in response to state transition. 
 
 #### Workflow representing as a series of state and transition.
 
+Heard of state machine 
  
