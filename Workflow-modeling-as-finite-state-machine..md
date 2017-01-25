@@ -12,6 +12,7 @@ Actions: Execution of business logic in response to state transition.
 
 
 #### Workflow representing as a series of state and transition.
+The core of the State Machine is understanding of state transition that is caused by (current State+Event) taking the workflow to new state.
 
 
 
