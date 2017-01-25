@@ -21,5 +21,43 @@ Actions: Execution of business logic in response to state transition.
 #### Message/Event-driven Architecture
 
 
+#### Example
+
+Consider a scenario where an article is submitted for the publication. There is a workflow:
+1. Write an article
+2. Submit article
+3. Review article
+4. Proofread article
+5. Markup/edit article
+5. Request for changes
+6. Resubmit article
+7. Verify the facts
+8. Check for plagiarism 
+9. Approved article
+10.Reject  article
+11.Schedule for publish
+12.Publish for article
+etc.
+
+This create a workflow that is compose of multiple activities with one goal. You can breakdown into as many activities as required. Those activities be perform sequentially in order as listed above. However activities can be perform in parallel while other depends on the result of previous activities. State Machine representation can be beneficial in such situation too. Let's try represent this workflow into FSM:
+
+### States:
+1. ARTICLE_SUBMITTED
+2. ARTICLE_REVIEWED
+3. ARTICLE_REJECTED
+4. ARTICLE_APPROVED
+5. ARTICLE_SCHEDULED
+6. ARTICLE_PUBLISHED
+(Let's simplify with just 6 states)
+
+### EVENTS
+1. ARTICLE_SUBMITTED
+2. ARTICLE_REVIEWED
+3. ARTICLE_REJECTED
+4. ARTICLE_APPROVED
+5. ARTICLE_SCHEDULED
+6. ARTICLE_PUBLISHED
+ 
+
 
  
