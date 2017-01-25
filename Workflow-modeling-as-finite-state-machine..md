@@ -39,7 +39,7 @@ Consider a scenario where an article is submitted for the publication. There is 
 12.Publish for article
 etc.
 
-This create a workflow that is compose of multiple activities with one goal. You can breakdown into as many activities as required. Those activities be perform sequentially in order as listed above. However activities can be perform in parallel while other depends on the result of previous activities. State Machine representation can be beneficial in such situation too. Let's try represent this workflow into FSM:
+This create a workflow that is compose of multiple activities with one goal. You can breakdown into as many activities as required. Those activities be perform sequentially in order as listed above. However activities can be perform in parallel while other depends on the result of previous activities. Sequential workflows are definitely much easier to design and maintain than state machine workflows, State Machine representation can be beneficial in situation where multiple activities can be executed simultaneously. Let's try represent this workflow into FSM:
 
 ### States:
 1. ARTICLE_SUBMITTED
