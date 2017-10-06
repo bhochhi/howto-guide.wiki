@@ -22,7 +22,7 @@ Existing application that is working over http/1.1 will continue to work without
 
 
 
-resources
+**Resources**  
 [1]:https://developers.google.com/web/fundamentals/performance/http2/
 [2]: https://http2.akamai.com/
 [3]: https://developers.google.com/web/fundamentals/performance/http2/
