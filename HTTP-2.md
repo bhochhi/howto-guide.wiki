@@ -23,7 +23,7 @@ Existing application that is working over http/1.1 will continue to work without
   - Undoing HTTP/1.1 best practices: Many "best practices" associated with applications delivered over HTTP/1.1 (such as domain sharding, image spriting, resource in-lining and concatenation) are not only unnecessary when delivering over HTTP/2, and in some cases may actually cause sub-optimizations.
 
   - Deciding what and when to push: Applications designed to take advantage of the new server push capabilities in HTTP/2 must be carefully designed to balance performance and utility.
-
+  - Make http2 supporting build process. 
 
 
 **Resources**  
