@@ -178,7 +178,3 @@
 - [[Terraform Documentation](https://www.terraform.io/docs)](https://www.terraform.io/docs)
 - [[AWS Terraform Provider](https://registry.terraform.io/providers/hashicorp/aws/latest/docs)](https://registry.terraform.io/providers/hashicorp/aws/latest/docs)
 - [[Hands-On Labs](https://learn.hashicorp.com/)](https://learn.hashicorp.com/)
-
----
-
-This guide provides a structured approach to introducing Terraform basics on AWS and progresses to more advanced topics. Let me know if you'd like additional examples or clarifications!
